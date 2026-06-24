@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🍔 Cardápio</h1>
+
+<a href="/cart"><button>Ver Carrinho</button></a>
+
+<div class="grid">
+
+{% for i in items %}
+<div class="card">
+    <img src="{{ url_for('static', filename='imagens/' + i.img) }}">
+    <h3>{{ i.name }}</h3>
+    <p>R$ {{ i.price }}</p>
+
+    <a href="/add/{{ i.name }}/{{ i.price }}">
+        <button>Adicionar</button>
+    </a>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

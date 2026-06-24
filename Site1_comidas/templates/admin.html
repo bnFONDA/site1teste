@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>📦 Pedidos</h1>
+
+    {% for o in orders %}
+        <p>{{ o[1] }} → {{ o[2] }} - R$ {{ o[3] }}</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
